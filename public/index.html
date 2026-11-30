@@ -11,53 +11,190 @@
   <header class="header">
     <div class="header-top">
       <a class="brand" href="/" aria-label="Vladimir Obradović – Home">
-        <div class="logo" aria-hidden="true">VO</div>
         <span class="header-name">Vladimir Obradović</span>
       </a>
       <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
       <nav class="tabs" id="site-nav">
         <a class="tab active" href="/">Home</a>
-        <div class="dropdown">
-          <a class="tab" href="/projects.html">Projects</a>
-          <div class="dropdown-menu">
-            <a href="https://world-cup-history.org">World Cup History</a>
-            <a href="/projects/ludo-knowledge-game.html">Ludo Knowledge Game</a>
-            <a href="/projects/multiple-choice-quiz.html">Multiple Choice Quiz</a>
-          </div>
-        </div>
+        <a class="tab" href="/projects.html">Projects</a>
         <a class="tab" href="/contact.html">Contact</a>
       </nav>
     </div>
   </header>
 
-  <div class="container">
-    <main>
-      <section class="card">
+  <main>
+    <section class="card home-hero">
+      <div class="home-hero-inner">
         <div class="profile-wrap">
-          <div class="info-wrap">
-            <div class="avatar-wrap">
-              <div class="avatar-fallback" aria-hidden="true">VO</div>
-              <img class="avatar" src="/profile.jpg" alt="Vladimir Obradović" onerror="this.remove()">
-            </div>
-            <div>
-              <h1 class="fullname">Vladimir Obradović</h1>
-            </div>
-          </div>
           <div class="description">
-            <p>Hi, I'm Vladimir Obradović.</p>
-            <p class="description__text">I'm a skilled front-end developer with 5+ years of experience building interactive web applications in Vue.js and Nuxt, including interactive educational components, admin interfaces, web library and digital schoolbook features. I am proficient in JavaScript with a deep understanding of the under-the-hood functioning of different JavaScript frameworks. I have been working mostly in Vue.js framework and its ecosystem, and to a lesser extent in Angular, with my recent focus being on React and expanding my knowledge into full-stack development and server-side coding.</p>
-            <p class="lines">
-              <strong>Tech Stack:</strong> 🚀<br>
-              HTML; CSS; JavaScript; SCSS; TypeScript;<br>
-              Vue.js; Vuex; Pinia; Nuxt; React; Redux; Next.js; Angular;<br>
-              Webpack; Vite; Gulp; Vitest; Playwright; npm; Git;<br>
-              Node.js (basics); Express.js (basics); PHP (basics); SQL (basics);
-            </p>
+            <h1 class="hero-headline">Front-end developer with 5+ years of experience</h1>
+            <p class="hero-subheadline">Skilled in building feature-rich front-end web applications</p>
+            <p class="hero-summary">Successfully delivered interactive educational components, admin interfaces, digital school books and web library functionalities.</p>
+            <div class="hero-actions">
+              <a class="hero-action hero-action-primary" href="/projects.html">Explore projects</a>
+              <div class="hero-contact-actions">
+                <a class="hero-action hero-action-secondary" href="/contact.html">Get in touch</a>
+                <div class="social hero-social" aria-label="Social profiles">
+                  <a href="https://github.com/vobradovic17" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                  </a>
+                  <a href="https://es.linkedin.com/in/vladimir-obradovi%C4%87-392739387" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="hero-details">
+              <p>Location: Barcelona, Catalonia, Spain</p>
+            </div>
           </div>
         </div>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
+    <section class="profile-copy" aria-label="About Vladimir Obradović">
+      <div class="profile-copy-inner">
+        <div class="description">
+          <p class="description__text">I'm a skilled front-end developer with 5+ years of experience building interactive web applications in Vue.js and Nuxt, including interactive educational components, admin interfaces, web library and digital schoolbook features. I am proficient in JavaScript with a deep understanding of the under-the-hood functioning of different JavaScript frameworks. I have been working mostly in Vue.js framework and its ecosystem, and to a lesser extent in Angular, with my recent focus being on React and expanding my knowledge into full-stack development and server-side coding.</p>
+        </div>
+        <svg class="profile-laptop" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+          <rect x="34" y="18" width="172" height="122" rx="11" fill="#effaf3" stroke="#155d33" stroke-width="6"/>
+          <rect x="45" y="29" width="150" height="100" rx="4" fill="#d7efe1"/>
+          <path d="m91 65-18 15 18 15m58-30 18 15-18 15m-19-40-20 50" fill="none" stroke="#238544" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M29 140h182l19 22c3 4 0 9-5 9H15c-5 0-8-5-5-9l19-22Z" fill="#effaf3" stroke="#155d33" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M101 154h38" fill="none" stroke="#86c99b" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+    <section class="skills-section" aria-labelledby="skills-heading">
+      <div class="skills-section-inner">
+        <h2 id="skills-heading">Tech Stack: 🚀</h2>
+        <dl class="skills-list">
+          <div><dt>Programming Languages (Frontend)</dt><dd>HTML / CSS / JavaScript / SCSS / TypeScript</dd></div>
+          <div><dt>JavaScript Frameworks</dt><dd>Vue.js / React / Angular / Nuxt / Next.js</dd></div>
+          <div><dt>State Management libraries</dt><dd>Pinia / Vuex / Redux</dd></div>
+          <div><dt>UI Frameworks</dt><dd>Bootstrap / material-ui / element-ui</dd></div>
+          <div><dt>Integration</dt><dd>REST APIs</dd></div>
+          <div><dt>AI coding tools</dt><dd>Claude Code / Codex / Github Copilot</dd></div>
+          <div><dt>Build tools</dt><dd>Vite / Webpack / Gulp</dd></div>
+          <div><dt>Testing</dt><dd>Vitest / Playwright / Vue testing library / React testing library</dd></div>
+          <div><dt>Version control</dt><dd>Git</dd></div>
+          <div><dt>DevOps</dt><dd>CI/CD BitBucket Pipelines / Digital Ocean (equivalent to AWS)</dd></div>
+          <div><dt>Backend programming</dt><dd>Node.js / Express.js</dd></div>
+          <div><dt>Databases</dt><dd>SQL</dd></div>
+          <div><dt>Design</dt><dd>Figma</dd></div>
+          <div><dt>Accessibility</dt><dd>WCAG Accessibility Standards</dd></div>
+          <div><dt>Task management</dt><dd>Atlassian tools (Jira, Confluence, Bitbucket)</dd></div>
+          <div class="skills-other"><dt>Other skills</dt><dd>Scrum Meetings and Communication / Agile development / Software Development Life Cycle / Quality control</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="experience-section" aria-labelledby="experience-heading">
+      <div class="experience-section-inner">
+        <h2 id="experience-heading">Work experience</h2>
+        <article class="experience-entry">
+          <div class="experience-meta">
+            <h3>Profil-klett d.o.o. – Zagreb, Croatia</h3>
+            <p><strong>Frontend developer</strong> <span>Jul 2019 - Aug 2024</span></p>
+          </div>
+          <ul>
+            <li>Built interactive educational components, forming the core functionality of digital school books, in Vue.js, as part of a large e-schools project worth over 200 million euros by the Croatian Academic and Research Network.</li>
+            <li>Built an Angular admin interface for customizing and configuring interactive components, used by content editors throughout Klett Group in 18 countries, mostly in central and eastern Europe.</li>
+            <li>Implemented new and improved existing functionality of a server-side rendered web library in Nuxt, with dynamically rendered content used in 18 countries.</li>
+            <li>Delivered the complete front-end solution for exchanging teacher materials, accounting for 20% of platform user engagement, using Vue.js, Nuxt, REST APIs and Vuex for state management.</li>
+            <li>Upgraded the scoring system for interactive components using custom events and JavaScript, improving quality and preventing resubmission.</li>
+            <li>Resolved bugs reported by customer support and internal teams.</li>
+          </ul>
+        </article>
+        <article class="experience-entry">
+          <div class="experience-meta">
+            <h3>Sekom d.o.o. – Zagreb, Croatia</h3>
+            <p><strong>Junior Web Programmer</strong> <span>Jan 2019 - Jul 2019</span></p>
+          </div>
+          <ul>
+            <li>Built a marketing web page using HTML, CSS, and Bootstrap.</li>
+            <li>Created dynamic page content with JavaScript and Vue.js from JSON data in component implementation.</li>
+            <li>Added new and debugged old functionality in the existing web application.</li>
+          </ul>
+        </article>
+        <article class="experience-entry">
+          <div class="experience-meta">
+            <h3>BoatBooker d.o.o. – Zagreb, Croatia</h3>
+            <p><strong>Software Tester</strong> <span>Nov 2012 - Jan 2018</span></p>
+          </div>
+          <ul>
+            <li>Tested the frontend client, back-office application and web services.</li>
+            <li>Executed functional, performance, integration, regression and post-deployment production tests.</li>
+            <li>Reproduced and reported bugs in JIRA and tracked progress until resolution.</li>
+            <li>Collaborated with the project management team on specifications and software documentation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+    <section class="home-projects" aria-labelledby="home-projects-heading">
+      <div class="home-projects-inner">
+        <h2 id="home-projects-heading">Projects</h2>
+        <article class="home-project">
+          <div class="home-project-meta">
+            <h3>World Cup History website</h3>
+            <p>Oct 2026 - Nov 2026</p>
+          </div>
+          <div class="home-project-content">
+            <p>World Cup History website vibe coded in Codex.</p>
+            <a href="https://world-cup-history.org">Visit World Cup History</a>
+          </div>
+        </article>
+        <article class="home-project">
+          <div class="home-project-meta">
+            <h3>Multiple Choice Quiz</h3>
+            <p>Sep 2025 - Apr 2026</p>
+          </div>
+          <div class="home-project-content">
+            <p>Educational interactive component made in Vue.js using Composition API and Pinia for state management. Connected to a REST API made in Node.js to fetch AI-generated questions and answers.</p>
+            <a href="/projects/multiple-choice-quiz.html">View Multiple Choice Quiz</a>
+          </div>
+        </article>
+        <article class="home-project">
+          <div class="home-project-meta">
+            <h3>Ludo Knowledge Game</h3>
+            <p>Oct 2025 - Dec 2025</p>
+          </div>
+          <div class="home-project-content">
+            <p>Ludo game with spelling challenge before every move, made in React using Context API.</p>
+            <a href="/projects/ludo-knowledge-game.html">View Ludo Knowledge Game</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="education-languages-section" aria-labelledby="education-languages-heading">
+      <div class="education-languages-inner">
+        <h2 id="education-languages-heading">Education and languages</h2>
+        <div class="education-block">
+          <h3>Education</h3>
+          <h4>Postal and Telecommunications Traffic Engineer</h4>
+          <p><a href="https://www.fpz.unizg.hr/en/naslovna/novosti/">Faculty of Transport and Traffic Sciences, Zagreb</a></p>
+        </div>
+        <div class="languages-block">
+          <h3>Languages</h3>
+          <div class="languages-grid">
+            <div><h4>Croatian</h4><p>Mother tongue</p></div>
+            <div><h4>English</h4><p>Listening C1 · Reading C1 · Writing C1<br>Spoken production B2 · Spoken interaction B2</p></div>
+            <div><h4>Spanish</h4><p>Listening B1 · Reading B1 · Writing B1<br>Spoken production A2 · Spoken interaction A2</p></div>
+          </div>
+          <p class="language-levels">Levels: A1 and A2: Basic user; B1 and B2: Independent user; C1 and C2: Proficient user</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>(c) 2026 Vladimir Obradović</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
   <script src="/nav.js" defer></script>
 </body>
 </html>

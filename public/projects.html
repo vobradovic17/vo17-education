@@ -7,71 +7,101 @@
   <meta name="description" content="Projects by Vladimir Obradović.">
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="projects-body">
   <header class="header">
     <div class="header-top">
       <a class="brand" href="/" aria-label="Vladimir Obradović – Home">
-        <div class="logo" aria-hidden="true">VO</div>
         <span class="header-name">Vladimir Obradović</span>
       </a>
       <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
       <nav class="tabs" id="site-nav">
         <a class="tab" href="/">Home</a>
-        <div class="dropdown">
-          <a class="tab active" href="/projects.html">Projects</a>
-          <div class="dropdown-menu">
-            <a href="https://world-cup-history.org">World Cup History</a>
-            <a href="/projects/ludo-knowledge-game.html">Ludo Knowledge Game</a>
-            <a href="/projects/multiple-choice-quiz.html">Multiple Choice Quiz</a>
-          </div>
-        </div>
+        <a class="tab active" href="/projects.html">Projects</a>
         <a class="tab" href="/contact.html">Contact</a>
       </nav>
     </div>
   </header>
 
-  <div class="container">
-    <main>
-      <div class="repos">
-        <article class="repo">
-          <img class="repo-img" src="/world-cup-history.png" alt="World Cup History screenshot">
-          <div class="repo-head">
-            <a class="repo-name" href="https://world-cup-history.org">World Cup History</a>
+  <main class="projects-page">
+    <section class="project-band project-band-blue" aria-labelledby="world-cup-heading">
+      <div class="project-band-inner">
+        <article class="project-band-layout">
+          <div class="project-band-copy">
+            <h1 id="world-cup-heading"><a href="https://world-cup-history.org">World Cup History</a></h1>
+            <p class="project-band-date">Oct 2026 - Nov 2026</p>
+            <p class="project-band-description">World Cup History website vibe coded in Codex.</p>
+            <div class="project-band-skills">
+              <p class="project-band-skills-label">Skills:</p>
+              <div class="project-skill-list">
+                <span class="pill" style="color: white; background:#e34c26">HTML</span>
+                <span class="pill" style="color: white; background:#663399">CSS</span>
+                <span class="pill" style="color: black; background:#f1e05a">JavaScript</span>
+                <span class="pill" style="color: white; background:#3572A5">Python</span>
+              </div>
+            </div>
           </div>
-          <p class="repo-desc">World Cup History website (vibe coded in Codex)</p>
-          <div class="repo-lang">
-            <span class="pill" style="color: white; background:#e34c26">HTML</span>
-            <span class="pill" style="color: white; background:#663399">CSS</span>
-            <span class="pill" style="color: black; background:#f1e05a">JavaScript</span>
-            <span class="pill" style="color: white; background:#3572A5">Python</span>
-          </div>
-        </article>
-        <article class="repo">
-          <img class="repo-img" src="/ludo-knowledge-game.png" alt="Ludo Knowledge Game screenshot">
-          <div class="repo-head">
-            <a class="repo-name" href="/projects/ludo-knowledge-game.html">Ludo Knowledge Game</a>
-          </div>
-          <p class="repo-desc">Ludo knowledge game made in React</p>
-          <div class="repo-lang">
-            <span class="pill" style="color: white; background:#087ea4">React</span>
-            <span class="pill" style="color: white; background:#087ea4">Context API</span>
-          </div>
-        </article>
-        <article class="repo">
-          <img class="repo-img" src="/multiple-choice-quiz.png" alt="Multiple Choice Quiz screenshot">
-          <div class="repo-head">
-            <a class="repo-name" href="/projects/multiple-choice-quiz.html">Multiple Choice Quiz</a>
-          </div>
-          <p class="repo-desc">Knowledge quiz with 4 options and 1 correct answer</p>
-          <div class="repo-lang">
-            <span class="pill" style="color: white; background: var(--vue)">Vue</span>
-            <span class="pill" style="color: white; background: var(--vue)">Pinia</span>
-            <span class="pill" style="color: white; background: var(--nodejs)">Node.js</span>
-          </div>
+          <a class="project-band-media" href="https://world-cup-history.org" aria-label="View World Cup History">
+            <img src="/world-cup-history.png" alt="World Cup History screenshot">
+          </a>
         </article>
       </div>
-    </main>
-  </div>
+    </section>
+
+    <section class="project-band project-band-green" aria-labelledby="quiz-heading">
+      <div class="project-band-inner">
+        <article class="project-band-layout">
+          <div class="project-band-copy">
+            <h2 id="quiz-heading"><a href="/projects/multiple-choice-quiz.html">Multiple Choice Quiz</a></h2>
+            <p class="project-band-date">Sep 2025 - Apr 2026</p>
+            <p class="project-band-description">Educational interactive component made in Vue.js using Composition API and Pinia for state management. Connected to a REST API made in Node.js to fetch AI-generated questions and answers.</p>
+            <div class="project-band-skills">
+              <p class="project-band-skills-label">Skills:</p>
+              <div class="project-skill-list">
+                <span class="pill" style="color: white; background: var(--vue)">Vue</span>
+                <span class="pill" style="color: white; background: var(--vue)">Pinia</span>
+                <span class="pill" style="color: white; background: var(--nodejs)">Node.js</span>
+              </div>
+            </div>
+          </div>
+          <a class="project-band-media" href="/projects/multiple-choice-quiz.html" aria-label="View Multiple Choice Quiz">
+            <img src="/multiple-choice-quiz.png" alt="Multiple Choice Quiz screenshot">
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="project-band project-band-yellow" aria-labelledby="ludo-heading">
+      <div class="project-band-inner">
+        <article class="project-band-layout">
+          <div class="project-band-copy">
+            <h2 id="ludo-heading"><a href="/projects/ludo-knowledge-game.html">Ludo Knowledge Game</a></h2>
+            <p class="project-band-date">Oct 2025 - Dec 2025</p>
+            <p class="project-band-description">Ludo game with spelling challenge before every move, made in React using Context API.</p>
+            <div class="project-band-skills">
+              <p class="project-band-skills-label">Skills:</p>
+              <div class="project-skill-list">
+                <span class="pill" style="color: white; background:#087ea4">React</span>
+                <span class="pill" style="color: white; background:#087ea4">Context API</span>
+              </div>
+            </div>
+          </div>
+          <a class="project-band-media" href="/projects/ludo-knowledge-game.html" aria-label="View Ludo Knowledge Game">
+            <img src="/ludo-knowledge-game.png" alt="Ludo Knowledge Game screenshot">
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>(c) 2026 Vladimir Obradović</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
   <script src="/nav.js" defer></script>
 </body>
 </html>
