@@ -52,6 +52,51 @@ body {
   line-height: 1.5;
 }
 
+.font-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #fff;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 500ms ease-out, visibility 0s 500ms;
+}
+
+html.fonts-loading .font-loader {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: none;
+}
+
+html.fonts-loading body > :not(.font-loader):not(script) {
+  opacity: 0;
+}
+
+html.fonts-ready body > :not(.font-loader):not(script) {
+  opacity: 1;
+  transition: opacity 500ms ease-out;
+}
+
+html.page-leaving .font-loader {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 300ms ease-in, visibility 0s;
+}
+
+html.page-leaving body > :not(.font-loader):not(script) {
+  opacity: 0;
+  transition: opacity 300ms ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .font-loader,
+  html.fonts-ready body > :not(.font-loader):not(script),
+  html.page-leaving body > :not(.font-loader):not(script) { transition: none; }
+}
+
 a {
   color: var(--link);
   text-decoration: none;
