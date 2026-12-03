@@ -759,6 +759,11 @@ a:hover {
   margin-top: 10px;
 }
 
+.experience-entry__link {
+  color: #fff;
+  text-decoration: underline;
+}
+
 .home-projects {
   padding: 48px 24px;
   border-bottom: 4px solid #525d6b;
