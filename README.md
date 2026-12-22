@@ -14,7 +14,7 @@ An Express API that generates educational history and geography quiz questions w
 ### Requirements
 
 - Node.js 18 or later (the server uses the built-in `fetch` API).
-- An OpenAI API key with access to the `gpt-4.1-2025-04-14` model.
+- An OpenAI API key with access to the `gpt-6-luna` model.
 
 ### Install and run
 

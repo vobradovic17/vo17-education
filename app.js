@@ -69,7 +69,8 @@ app.get('/quiz', (req, res) => {
 				'Authorization': `Bearer ${process.env.OPENAI_KEY}`
 			},
 			body: JSON.stringify({
-				"model": "gpt-4.1-2025-04-14",
+				"model": "gpt-6-luna",
+				"reasoning": { "effort": "none" },
 				"temperature": 0,
 				"input": prompt
 			})
@@ -103,7 +104,8 @@ app.get('/quiz', (req, res) => {
 					'Authorization': `Bearer ${process.env.OPENAI_KEY}`
 				},
 				body: JSON.stringify({
-					"model": "gpt-4.1-2025-04-14",
+					"model": "gpt-6-luna",
+					"reasoning": { "effort": "none" },
 					"temperature": 0,
 					"input": `On the theme of: '${theme}'. Question is: '${question.question}'. I have 4 possible answers of which one is true and the other three are false. Possible answers are: '${allAnswers}'. Give me the long answer to a question in a few sentences up to one paragraph length. After giving the long answer, review and edit possible answers for correctness. Give me the response in JSON format with no extra characters beside pure JSON format output. Use following structure: [{"question": "***question***", "longAnswer": "***longAnswer***", "possibleAnswers": [{"correct": true, "answer": "***answer***"}, {"correct": false, "answer": "***answer***"}, {"correct": false, "answer": "***answer***"}, {"correct": false, "answer": "***answer***"}]]`
 				})
