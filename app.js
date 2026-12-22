@@ -58,8 +58,21 @@ app.get('/quiz', (req, res) => {
 		return res.status(400).json({status: 400, message: "Invalid request"})
 	}
 
-	function sendPrompt(prompt, type, theme) {
-		console.log("sendPrompt!!!")
+	const MAX_ATTEMPTS = 3;
+
+	function sendPrompt(prompt, type, theme, attempt = 1) {
+		console.log("sendPrompt!!!", `attempt ${attempt}/${MAX_ATTEMPTS}`)
+
+		// errors usually come from malformed JSON in the API response, so retry a few times, then give up
+		function retryOrFail(error) {
+			console.log(`error!!! attempt ${attempt}/${MAX_ATTEMPTS} failed`, error);
+			if (attempt < MAX_ATTEMPTS) {
+				return sendPrompt(prompt, type, theme, attempt + 1)
+			}
+			if (!res.headersSent) {
+				res.status(502).json({status: 502, message: "Could not generate quiz question. Try again later."})
+			}
+		}
 
 		// send prompt to openAI
 		fetch('https://api.openai.com/v1/responses', {
@@ -127,15 +140,8 @@ app.get('/quiz', (req, res) => {
 						},
         			],
 				});
-			}).catch((error) => {
-				console.log("error!!! resending request!!!", error);
-				sendPrompt(prompt, type, theme)
-			})
-		}).catch((error) => {
-			// error usually occurs because of malformed JSON in API response. resend request.
-			console.log("error!!! resending request!!!", error);
-			sendPrompt(prompt, type, theme)
-		})
+			}).catch(retryOrFail)
+		}).catch(retryOrFail)
 	
 	}
 
