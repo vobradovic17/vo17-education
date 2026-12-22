@@ -51,7 +51,7 @@ app.get('/quiz', (req, res) => {
 	theme = selectedChunk[_.random(0, selectedChunk.length - 1)]
 
 	// prompt text
-	const prompt = `You are a school teacher. Create a 10 question ${type} quiz about ${theme}. For each question give 1 correct answer and 3 possible but wrong answers. Give me the answer in JSON format with no extra characters beside pure JSON format output. Use following structure: [{"question": "***question***", "answers": [{"correct": true, "answer": "***answer***"}, {"correct": false, "answer": "***answer***"}, {"correct": false, "answer": "***answer***"}, {"correct": false, "answer": "***answer***"}]]`
+	const prompt = `You are a school teacher. Create a 10 question ${type} quiz about ${theme}. For each question give 1 correct answer and 3 possible but wrong answers.`
 
 	// prompt validation before sending API request
 	if (!(prompt && type && theme)) {
@@ -59,6 +59,40 @@ app.get('/quiz', (req, res) => {
 	}
 
 	const MAX_ATTEMPTS = 3;
+
+	// JSON schemas for OpenAI structured outputs (strict mode: object root, all fields required, no extra fields)
+	const ANSWER_SCHEMA = {
+		type: "object",
+		properties: { correct: { type: "boolean" }, answer: { type: "string" } },
+		required: ["correct", "answer"],
+		additionalProperties: false
+	};
+	const QUIZ_SCHEMA = {
+		type: "object",
+		properties: {
+			questions: {
+				type: "array",
+				items: {
+					type: "object",
+					properties: { question: { type: "string" }, answers: { type: "array", items: ANSWER_SCHEMA } },
+					required: ["question", "answers"],
+					additionalProperties: false
+				}
+			}
+		},
+		required: ["questions"],
+		additionalProperties: false
+	};
+	const SOLUTION_SCHEMA = {
+		type: "object",
+		properties: {
+			question: { type: "string" },
+			longAnswer: { type: "string" },
+			possibleAnswers: { type: "array", items: ANSWER_SCHEMA }
+		},
+		required: ["question", "longAnswer", "possibleAnswers"],
+		additionalProperties: false
+	};
 
 	function sendPrompt(prompt, type, theme, attempt = 1) {
 		console.log("sendPrompt!!!", `attempt ${attempt}/${MAX_ATTEMPTS}`)
@@ -85,12 +119,13 @@ app.get('/quiz', (req, res) => {
 				"model": "gpt-6-luna",
 				"reasoning": { "effort": "none" },
 				"temperature": 0,
-				"input": prompt
+				"input": prompt,
+				"text": { "format": { "type": "json_schema", "name": "quiz", "strict": true, "schema": QUIZ_SCHEMA } }
 			})
 		}).then((response) => {
 			return response.json()
 		}).then((data) => {
-			let output = JSON.parse(data.output[0].content[0].text);
+			let output = JSON.parse(data.output[0].content[0].text).questions;
 			
 			// randomly select one question
 			let question = output[_.random(0, questionstotal - 1)]
@@ -120,12 +155,13 @@ app.get('/quiz', (req, res) => {
 					"model": "gpt-6-luna",
 					"reasoning": { "effort": "none" },
 					"temperature": 0,
-					"input": `On the theme of: '${theme}'. Question is: '${question.question}'. I have 4 possible answers of which one is true and the other three are false. Possible answers are: '${allAnswers}'. Give me the long answer to a question in a few sentences up to one paragraph length. After giving the long answer, review and edit possible answers for correctness. Give me the response in JSON format with no extra characters beside pure JSON format output. Use following structure: [{"question": "***question***", "longAnswer": "***longAnswer***", "possibleAnswers": [{"correct": true, "answer": "***answer***"}, {"correct": false, "answer": "***answer***"}, {"correct": false, "answer": "***answer***"}, {"correct": false, "answer": "***answer***"}]]`
+					"input": `On the theme of: '${theme}'. Question is: '${question.question}'. I have 4 possible answers of which one is true and the other three are false. Possible answers are: '${allAnswers}'. Give me the long answer to a question in one long paragraph length. After giving the long answer, review and edit possible answers for correctness.`,
+					"text": { "format": { "type": "json_schema", "name": "solution", "strict": true, "schema": SOLUTION_SCHEMA } }
 				})
 			}).then((response) => {
 				return response.json()
 			}).then((data) => {
-				let output = JSON.parse(data.output[0].content[0].text)[0];
+				let output = JSON.parse(data.output[0].content[0].text);
 				console.log("output", output);
 
 				// return data
