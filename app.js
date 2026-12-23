@@ -1,5 +1,7 @@
 const express = require('express');
 const app = express();
+// nginx runs on the same machine: take the visitor's address from X-Forwarded-For
+app.set('trust proxy', 'loopback');
 app.use(express.json());
 
 const path = require('path');
@@ -14,6 +16,10 @@ dotenv.config();
 const history = require('./history.js');
 const geography = require('./geography.js');
 const _ = require('lodash');
+const chess = require('./chess.js');
+
+// picks the next move for the chess game, see chess.js
+app.post('/chess', chess);
 
 app.get('/quiz', (req, res) => {
 	let { type, question, questionstotal } = req.query;

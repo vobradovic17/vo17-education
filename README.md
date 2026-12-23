@@ -61,6 +61,17 @@ The response contains a `results` array with one item, including `subject`, `the
 
 Each request makes two calls to OpenAI to generate the quiz content and explanation. OpenAI usage may incur charges on the account associated with `OPENAI_KEY`.
 
+### Request a chess move
+
+`POST /chess` picks Black's move for the chess game, using one OpenAI call (`gpt-6.2-sol` by default, set `CHESS_MODEL` to change it). Send JSON with the position in FEN, the moves played so far and the legal moves in UCI notation:
+
+```sh
+curl http://localhost:3000/chess -H 'Content-Type: application/json' \
+  -d '{"fen":"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1","history":["e2-e4"],"legalMoves":["e7e5","c7c5"]}'
+```
+
+The response is `{"move":"e7e5"}`, always one of the legal moves sent. Errors are `{"status":...,"message":...}`: `400` for invalid input, `429` after 200 moves per hour from one address, and `502` if OpenAI fails. Behind a reverse proxy on the same machine, it must send `X-Forwarded-For`, or all visitors share one limit.
+
 ## Help
 
 - Report bugs or request help through [GitHub Issues](https://github.com/vobradovic17/vo17-education/issues).
