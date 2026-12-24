@@ -1,7 +1,13 @@
-// POST /chess: asks OpenAI to pick Black's move for the chess game. The prompt is built here,
+// POST /chess: asks OpenAI to pick the AI's move for the chess game. The prompt is built here,
 // so the endpoint only ever asks for a chess move.
 
 const OPENAI_TIMEOUT_MS = 60_000;
+// the model and reasoning effort behind each opponent the game offers
+const OPPONENTS = {
+	gimli: { model: "gpt-6-luna", effort: "medium" },
+	legolas: { model: "gpt-6.2-sol", effort: "medium" },
+	gandalf: { model: "gpt-6.3-astra", effort: "medium" }
+};
 const LIMIT = 200;
 const WINDOW_MS = 60 * 60 * 1000;
 
@@ -34,8 +40,12 @@ setInterval(() => {
 	}
 }, WINDOW_MS).unref();
 
-async function askOpenAI({ fen, history, legalMoves }, signal) {
+async function askOpenAI({ fen, history, legalMoves, opponent }, signal) {
+	const { model, effort } = OPPONENTS[opponent];
 	const baseUrl = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
+
+	// the side to move in the FEN is the side the AI plays
+	const color = fen.split(" ")[1] === "w" ? "White" : "Black";
 
 	const response = await fetch(`${baseUrl}/responses`, {
 		method: "POST",
@@ -44,12 +54,12 @@ async function askOpenAI({ fen, history, legalMoves }, signal) {
 			"Authorization": `Bearer ${process.env.OPENAI_KEY}`
 		},
 		body: JSON.stringify({
-			model: process.env.CHESS_MODEL || "gpt-6.2-sol",
-			reasoning: { effort: "low" },
+			model,
+			reasoning: { effort },
 			input: [
 				{
 					role: "system",
-					content: "You are playing Black in a game of chess. Choose the strongest move from the list of legal moves (UCI notation)."
+					content: `You are playing ${color} in a game of chess. Choose the strongest move from the list of legal moves (UCI notation).`
 				},
 				{
 					role: "user",
@@ -80,7 +90,7 @@ async function askOpenAI({ fen, history, legalMoves }, signal) {
 
 	const data = await response.json().catch(() => null);
 	if (!response.ok) {
-		console.log("chess: OpenAI error", response.status, data?.error?.message);
+		console.log("chess: OpenAI error", response.status, opponent, model, data?.error?.message);
 		throw new Error(`OpenAI request failed (${response.status})`);
 	}
 	if (data?.status !== "completed") {
@@ -105,11 +115,13 @@ async function askOpenAI({ fen, history, legalMoves }, signal) {
 
 module.exports = async function chess(req, res) {
 	const fail = (status, message) => res.status(status).json({ status, message });
-	const { fen, history, legalMoves } = req.body || {};
+	// app versions without the opponent setting send none
+	const { fen, history, legalMoves, opponent = "gimli" } = req.body || {};
 
 	if (typeof fen !== "string" || !FEN.test(fen) ||
 		!isListOf(history, NOTATION, 2000) ||
-		!isListOf(legalMoves, UCI, 256) || legalMoves.length === 0) {
+		!isListOf(legalMoves, UCI, 256) || legalMoves.length === 0 ||
+		!Object.hasOwn(OPPONENTS, opponent)) {
 		return fail(400, "Invalid game state");
 	}
 	if (isRateLimited(req.ip)) {
@@ -122,7 +134,7 @@ module.exports = async function chess(req, res) {
 
 	try {
 		const signal = AbortSignal.any([disconnected.signal, AbortSignal.timeout(OPENAI_TIMEOUT_MS)]);
-		res.json({ move: await askOpenAI({ fen, history, legalMoves }, signal) });
+		res.json({ move: await askOpenAI({ fen, history, legalMoves, opponent }, signal) });
 	} catch (error) {
 		if (disconnected.signal.aborted) return;
 		console.log("chess error", error.message);
