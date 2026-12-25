@@ -59,7 +59,7 @@ async function askOpenAI({ fen, history, legalMoves, opponent }, signal) {
 			input: [
 				{
 					role: "system",
-					content: `You are playing ${color} in a game of chess. Choose the strongest move from the list of legal moves (UCI notation).`
+					content: `You are playing ${color} in a game of chess. For every move so far in the game you can find chess position in FEN (Forsyth–Edwards Notation), list of moves so far in the game and list of legal next moves. Choose the best next move from the list of legal moves (UCI notation).`
 				},
 				{
 					role: "user",
