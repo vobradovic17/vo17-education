@@ -14,7 +14,7 @@ An Express API that generates educational history and geography quiz questions w
 ### Requirements
 
 - Node.js 18 or later (the server uses the built-in `fetch` API).
-- An OpenAI API key with access to the `gpt-6-luna` model.
+- An OpenAI API key with access to the `gpt-6-luna`, `gpt-6.2-sol` and `gpt-6.3-astra` models.
 
 ### Install and run
 
@@ -63,11 +63,17 @@ Each request makes two calls to OpenAI to generate the quiz content and explanat
 
 ### Request a chess move
 
-`POST /chess` picks Black's move for the chess game, using one OpenAI call (`gpt-6.2-sol` by default, set `CHESS_MODEL` to change it). Send JSON with the position in FEN, the moves played so far and the legal moves in UCI notation:
+`POST /chess` picks the AI's move for the chess game, White or Black according to the side to move in the position, using one OpenAI call. Send JSON with the position in FEN, the moves played so far, the legal moves in UCI notation and the opponent, which selects the model and reasoning effort:
+
+| `opponent` | Model | Reasoning effort |
+| --- | --- | --- |
+| `gimli` (default) | `gpt-6-luna` | `medium` |
+| `legolas` | `gpt-6.2-sol` | `medium` |
+| `gandalf` | `gpt-6.3-astra` | `medium` |
 
 ```sh
 curl http://localhost:3000/chess -H 'Content-Type: application/json' \
-  -d '{"fen":"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1","history":["e2-e4"],"legalMoves":["e7e5","c7c5"]}'
+  -d '{"fen":"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1","history":["e2-e4"],"legalMoves":["e7e5","c7c5"],"opponent":"legolas"}'
 ```
 
 The response is `{"move":"e7e5"}`, always one of the legal moves sent. Errors are `{"status":...,"message":...}`: `400` for invalid input, `429` after 200 moves per hour from one address, and `502` if OpenAI fails. Behind a reverse proxy on the same machine, it must send `X-Forwarded-For`, or all visitors share one limit.
